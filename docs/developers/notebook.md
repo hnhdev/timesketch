@@ -79,4 +79,10 @@ returned from a cell rather than bound as a global, so other cells use it by
 declaring `sketch` as a parameter. To convert an existing notebook run
 `marimo convert notebook.ipynb -o notebook.py`.
 
+When Marimo is served behind a reverse proxy on a public domain, set the
+`MARIMO_ALLOW_ORIGINS` environment variable on the container to the public origin
+(for example `https://timesketch.example.com`, comma-separated for multiple).
+Otherwise Marimo rejects the WebSocket connection and notebooks fail with
+"kernel not found".
+
 Note that `picatrix` depends on IPython and cannot be used from marimo notebooks.
